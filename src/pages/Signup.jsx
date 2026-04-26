@@ -16,8 +16,9 @@ export default function Signup() {
       const me = await signup(v.full_name, v.email, v.password, 'field_agent')
       nav(me.role === 'admin' ? '/admin' : '/agent')
     } catch (e) {
-      setErr(e.response?.data?.detail || 'Could not create account')
-    }
+  console.log("FULL ERROR:", e.response?.data || e);
+  setErr(JSON.stringify(e.response?.data || e.message));
+}
   }
 
   return (
